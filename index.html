@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suraj S. Sonule</title>
+<meta name="description" content="Suraj S. Sonule, bilingual (English-French) market research analyst. Specialist in renewable energy, power markets and data centres.">
+<meta name="theme-color" content="#EF7878">
+<link rel="canonical" href="https://surajsonule.com/">
+<meta property="og:title" content="Suraj S. Sonule">
+<meta property="og:description" content="Specialist in renewable energy, power markets and data centres.">
+<meta property="og:url" content="https://surajsonule.com/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='ds' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop offset='0' stop-color='%23FFD75E'/%3E%3Cstop offset='1' stop-color='%23FFAE2B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23ds)'/%3E%3Cpath d='M43.200 23.500C41.600 17.800 37.200 15.200 32 15.200C25.200 15.200 20.600 18.900 20.600 23.700C20.600 34.300 43.600 29.500 43.600 40.500C43.600 45.600 38.700 48.900 32 48.900C26 48.900 21.400 46.200 20 40.300' fill='none' stroke='%230B0B0B' stroke-width='8.200'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --pink:#EF7878;      /* Porkbun pink: page background */
+  --green:#00D8BF;     /* Orennia green */
+  --sun:#FFC83D;       /* renewable energy: solar yellow */
+  --blue:15,58,140;    /* trust and confidence, as a glass tint */
+  --black:#0B0B0B;     /* terrain and text */
+  --white:#FFFFFF;
+  --gutter:max(5vw,20px);
+  /* the big turbine: distance of the hub from the right edge and from the top */
+  --hub-x:21vw;
+  --hub-y:clamp(290px,27vw,420px);
+  --rotor:min(42vw,640px);
+  --spring:cubic-bezier(.3,1.5,.6,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--pink);color:var(--black);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;letter-spacing:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+.page{position:relative;overflow:hidden;background:
+  radial-gradient(56vw 46vw at 84% 4%,#FFB59B 0,rgba(255,181,155,0) 72%),
+  radial-gradient(46vw 42vw at -4% 30%,#FB9CA4 0,rgba(251,156,164,0) 72%),
+  radial-gradient(60vw 52vw at 52% 62%,#E5646E 0,rgba(229,100,110,0) 74%),
+  var(--pink)}
+
+/* liquid glass: a tinted, frosted layer (::before) and a bright rim (::after).
+   The script adds --lens, which bends the view at the edges, in browsers that can do it. */
+.glass{position:relative;isolation:isolate;border-radius:99px;--mx:50%;--my:0px;--glow:0;--frost:blur(5px) saturate(1.7) brightness(1.04);--tint:rgba(255,255,255,.2);--cast:0 10px 28px -10px rgba(96,12,28,.42)}
+.glass::before,.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.glass::before{z-index:-1;
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--lens,) var(--frost);
+  background:
+    radial-gradient(200px circle at var(--mx) var(--my),rgba(255,255,255,var(--glow)),rgba(255,255,255,0)),
+    var(--tint);
+  box-shadow:inset 1.5px 2px 3px -1px rgba(255,255,255,.6),inset -1.5px -2px 3px -1px rgba(255,255,255,.45),inset 0 0 14px rgba(255,255,255,.13),var(--cast);
+  transition:background .2s}
+.glass::after{padding:1.5px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.22) 26%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.22) 76%,rgba(255,255,255,.8));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glass:hover{--glow:.3}
+.blue{--tint:rgba(4,44,152,.7);--frost:blur(4px) grayscale(1) contrast(1.5) brightness(.8)}
+.smoke{--tint:rgba(8,8,8,.8);--frost:blur(4px) grayscale(1) contrast(1.4) brightness(.85)}
+a.glass,button.glass{transition:transform .35s var(--spring),color .15s}
+a.glass:hover{transform:scale(1.035)}
+a.glass:active{transform:scale(.97)}
+
+/* top row: the logo stands on its own, the navigation bar sits beside it */
+.top{position:sticky;top:14px;z-index:10;display:flex;align-items:center;gap:12px;height:60px;margin:14px var(--gutter) -74px}
+.logo{flex:none;width:60px;height:60px;--tint:linear-gradient(150deg,#FFD75E 12%,#FFAE2B 88%);--frost:none}
+.logo svg{display:block;width:100%;height:100%}
+.bar{flex:1;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 8px;color:var(--white)}
+.bar :focus-visible{outline-color:var(--sun);outline-offset:-3px}
+.tabs{display:flex;gap:4px}
+.tabs a,#lang-btn{display:flex;align-items:center;min-height:44px;border-radius:99px;font-weight:600;text-decoration:none;transition:background .2s}
+.tabs a{padding:0 22px}
+.tabs a:hover,#lang-btn:hover,#lang-btn[aria-expanded=true]{background:rgba(255,255,255,.16)}
+.tabs a[aria-current]{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.2),0 2px 8px rgba(4,16,48,.22)}
+.lang{position:relative}
+#lang-btn{gap:9px;padding:0 16px;border:0;background:none;color:inherit;cursor:pointer}
+#lang-btn svg{width:20px;height:20px;flex:none}
+#lang-btn .chev{width:12px;height:12px;transition:transform .3s var(--spring)}
+#lang-btn[aria-expanded=true] .chev{transform:rotate(180deg)}
+#lang-menu{position:absolute;right:0;top:calc(100% + 16px);min-width:196px;padding:7px;border-radius:26px;color:var(--black);transform-origin:85% -10px;animation:pop .32s var(--spring);--tint:rgba(255,255,255,.66);--frost:blur(16px) saturate(1.8)}
+#lang-menu[hidden]{display:none}
+#lang-menu button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:8px 16px;border:0;border-radius:19px;background:none;color:inherit;font-weight:600;text-align:left;cursor:pointer}
+#lang-menu button:hover{background:rgba(var(--blue),.12)}
+#lang-menu button:focus-visible{outline-color:rgb(var(--blue));outline-offset:-3px}
+#lang-menu svg{width:16px;height:16px;visibility:hidden}
+#lang-menu [aria-current] svg{visibility:visible}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* sun and turbine */
+.sun{position:absolute;width:min(40vw,600px);aspect-ratio:1;border-radius:50%;
+  right:calc(var(--hub-x) - min(27vw,400px));top:calc(var(--hub-y) - min(17vw,250px));
+  background:radial-gradient(ellipse 30% 17% at 33% 13%,rgba(255,255,255,.7),rgba(255,255,255,0)),radial-gradient(circle at 46% 42%,var(--sun) 0,#FFC234 55%,#FFAB3A 86%,#FF984B 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 50px rgba(255,255,255,.55),inset -24px -34px 80px rgba(255,112,72,.45),0 0 130px 10px rgba(255,205,96,.5)}
+.tower{position:absolute;right:calc(var(--hub-x) - 19px);width:38px;top:var(--hub-y);bottom:90px;z-index:1;
+  background:linear-gradient(90deg,#fff 0 12%,rgba(255,255,255,.88) 38%,rgba(255,255,255,.55) 62%,rgba(255,244,242,.72) 84%,#fff 97%);clip-path:polygon(33% 0,67% 0,100% 100%,0 100%)}
+.rotor{position:absolute;width:var(--rotor);aspect-ratio:1;right:calc(var(--hub-x) - var(--rotor)/2);top:calc(var(--hub-y) - var(--rotor)/2);overflow:visible;z-index:1}
+.spin{animation:spin 16s linear infinite}
+.spin.fast{animation-duration:9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* intro */
+main{position:relative;z-index:2}
+.intro{position:relative;padding:clamp(120px,11vw,176px) var(--gutter) clamp(56px,6vw,96px)}
+h1{font-size:clamp(56px,10vw,156px);line-height:.96;font-weight:800;letter-spacing:-.042em;margin-left:-.045em}
+h1 span{display:block}
+.role{font-size:clamp(20px,2vw,28px);line-height:1.3;font-weight:600;letter-spacing:-.02em;margin-top:clamp(22px,2.4vw,34px);max-width:52vw;text-wrap:balance}
+.specialist{margin-top:clamp(22px,2.4vw,34px);font-size:18px}
+.fields{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:12px;max-width:57vw}
+.fields li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600}
+.orb{flex:none;width:50px;height:50px;border-radius:50%;--tint:rgba(11,11,11,.9);--frost:none}
+.orb svg{display:block;width:100%;height:100%}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,3vw,44px);max-width:63vw;font-style:normal}
+.contact a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 20px 10px 17px;color:var(--white);font-weight:600;text-decoration:none}
+.contact a:hover{--tint:rgba(0,216,191,.88);color:var(--black)}
+.contact svg{width:20px;height:20px;flex:none}
+
+/* projects: on wide screens the panel reaches over the tower, which shows through its right edge */
+.projects{position:relative;padding:0 var(--gutter) clamp(40px,5vw,80px)}
+h2{font-size:clamp(36px,4.4vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.038em;margin-bottom:clamp(18px,2vw,28px)}
+.project{--pad:clamp(24px,3vw,46px);color:var(--white);border-radius:clamp(30px,3vw,44px);padding:var(--pad);padding-right:calc(var(--pad) + 78px);
+  width:calc(100vw - var(--gutter) - var(--hub-x) + 52px);--cast:0 30px 70px -28px rgba(70,8,30,.6)}
+.project:hover{--glow:.12}
+.project h3{font-size:clamp(25px,2.8vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.project h3 a{text-decoration:none}
+.project h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.project p{margin-top:14px;max-width:62ch;text-wrap:pretty;color:#EDF2FF}
+.project :focus-visible{outline-color:var(--sun)}
+figure{margin-top:26px!important}
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:clamp(190px,20vw,280px);touch-action:pan-y}
+.plot text{font:500 13px -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Arial,sans-serif;letter-spacing:0;fill:#DCE5FB}
+.plot text.name{font-weight:600;font-size:14px;fill:#fff}
+.tip{position:absolute!important;top:0;left:0;pointer-events:none;border-radius:18px;padding:9px 15px;color:var(--black);font-size:14px;line-height:1.4;white-space:nowrap;visibility:hidden;--tint:rgba(255,255,255,.76);--frost:blur(9px) saturate(1.6)}
+.tip b{display:block;font-weight:700}
+figcaption{text-wrap:pretty;margin-top:8px;font-size:14px;line-height:1.45;color:#DCE5FB}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.links a{display:inline-flex;align-items:center;min-height:50px;padding:12px 24px;font-weight:600;line-height:1.3;text-decoration:none;--frost:none;--cast:0 8px 20px -10px rgba(4,16,48,.6)}
+.open{--tint:rgba(255,200,61,.97);color:var(--black)}
+.open:hover{--tint:rgba(0,216,191,.96)}
+.code{--tint:rgba(255,255,255,.14);color:var(--white)}
+.soon{display:inline-block;margin-top:clamp(20px,2vw,28px)!important;padding:13px 24px;font-size:clamp(18px,1.5vw,21px);line-height:1.3;font-weight:600;letter-spacing:-.02em}
+
+/* terrain */
+.terrain{position:relative;height:clamp(270px,31vw,560px);margin-top:clamp(-60px,-3vw,-10px)}
+.terrain svg{position:absolute;inset:0;width:100%;height:100%}
+.terrain .front{z-index:2}   /* the big tower stands between the hills and the black ground */
+footer{position:relative;z-index:3;background:var(--black);color:#fff;padding:0 var(--gutter) 30px;font-size:15px;margin-top:-1px}
+
+@media(max-width:760px){
+  :root{--hub-x:17vw;--hub-y:calc(33vw + 66px);--rotor:58vw}
+  .top{top:10px;gap:8px;margin:10px 12px -70px}
+  .sun{width:52vw;right:-14vw;top:calc(9vw + 66px)}
+  .tower{width:24px;right:calc(var(--hub-x) - 12px)}
+  .intro{padding-top:calc(62vw + 66px)}
+  h1{font-size:clamp(50px,17vw,116px)}
+  .role,.specialist{max-width:70vw}
+  .fields,.contact{flex-direction:column;align-items:flex-start;max-width:none}
+  .project{width:100%;padding-right:var(--pad);--tint:rgba(4,44,140,.78);--frost:blur(14px) grayscale(1) brightness(.8)}
+  .links a{text-align:center;text-wrap:balance;padding:12px 20px}
+  .open{border-radius:28px}
+  .terrain{margin-top:0}
+}
+@media(max-width:380px){.logo{width:52px;height:52px}.bar{padding:0 6px}.tabs a{padding:0 16px}#lang-btn{padding:0 12px}#lang-btn svg:first-child{display:none}}
+@media(max-width:360px){.fields li{gap:10px;font-size:15px}.orb{width:40px;height:40px}.contact a{font-size:16px}}
+/* people who ask their device for less transparency get solid colours */
+@media(prefers-reduced-transparency:reduce){.glass{--frost:none!important}.blue{--tint:rgb(var(--blue))!important}.smoke,.orb{--tint:var(--black)!important}#lang-menu,.tip{--tint:#fff!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.blue{--tint:rgba(var(--blue),.95)}#lang-menu,.tip{--tint:rgba(255,255,255,.96)}}
+@media(prefers-reduced-motion:reduce){.spin,#lang-menu{animation:none}html{scroll-behavior:auto}*,*::before{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo glass" href="#top" aria-label="Suraj S. Sonule"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.200 23.500C41.600 17.800 37.200 15.200 32 15.200C25.200 15.200 20.600 18.900 20.600 23.700C20.600 34.300 43.600 29.500 43.600 40.500C43.600 45.600 38.700 48.900 32 48.900C26 48.900 21.400 46.200 20 40.300" fill="none" stroke="#0B0B0B" stroke-width="8.2"/></svg></a>
+  <div class="bar glass blue" data-lens="22,26">
+  <nav class="tabs" aria-label="Main" data-i18n-label="nav">
+    <a href="#top" aria-current="page" data-i18n="home">Home</a>
+  </nav>
+  <div class="lang">
+    <button type="button" id="lang-btn" aria-expanded="false" aria-controls="lang-menu">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><ellipse cx="10" cy="10" rx="3.7" ry="8.2"/><path d="M2.300 7.300h15.400M2.300 12.700h15.400"/></svg>
+      <span id="lang-now">English</span>
+      <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+    </button>
+    <ul id="lang-menu" class="glass" hidden>
+      <li><button type="button" lang="en-CA" data-lang="en" aria-current="true">English <svg viewBox="0 0 16 16" fill="none" stroke="#0F3A8C" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 8.500 3.500 3.500 7.500-8"/></svg></button></li>
+      <li><button type="button" lang="fr-CA" data-lang="fr">Français <svg viewBox="0 0 16 16" fill="none" stroke="#0F3A8C" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 8.500 3.500 3.500 7.500-8"/></svg></button></li>
+    </ul>
+  </div>
+  </div>
+</header>
+<div class="page">
+
+  <div class="sun" aria-hidden="true"></div>
+  <div class="tower" aria-hidden="true"></div>
+  <svg class="rotor" viewBox="-100 -100 200 200" aria-hidden="true">
+    <defs>
+      <linearGradient id="blade" gradientUnits="userSpaceOnUse" x1="-7" x2="4.5" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".92"/><stop offset=".7" stop-color="#fff" stop-opacity=".58"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+      <clipPath id="tip-cut"><rect x="-10" y="-101" width="20" height="18"/></clipPath>
+      <radialGradient id="hub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#FBE9E6"/><stop offset="1" stop-color="#E9A9A6"/></radialGradient>
+      <g id="big-blade">
+        <path d="M-2.6 0C-7.5-16-6.5-34-1.6-98Q0-100 1-98C2.6-60 4.6-26 2.6 0Z" fill="url(#blade)" stroke="#fff" stroke-width=".55"/>
+        <path d="M-2.6 0C-7.5-16-6.5-34-1.6-98Q0-100 1-98C2.6-60 4.6-26 2.6 0Z" fill="#00D8BF" fill-opacity=".88" stroke="#B8FFF5" stroke-width=".55" clip-path="url(#tip-cut)"/>
+      </g>
+    </defs>
+    <g class="spin">
+      <use href="#big-blade" transform="rotate(20)"/>
+      <use href="#big-blade" transform="rotate(140)"/>
+      <use href="#big-blade" transform="rotate(260)"/>
+    </g>
+    <circle r="6" fill="url(#hub)" stroke="#fff" stroke-width=".6"/><circle r="1.9" fill="#0B0B0B"/>
+  </svg>
+
+  <main>
+    <section class="intro">
+      <h1><span>Suraj S.</span> <span>Sonule</span></h1>
+      <p class="role" data-i18n="role">Bilingual (English–&#8288;French) Market Research Analyst</p>
+      <p class="specialist" id="specialist" data-i18n="specialist">Specialist in</p>
+      <ul class="fields" aria-labelledby="specialist">
+        <li><span class="orb glass"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 22h2l1.4 18h-4.800z" fill="#fff"/><g fill="#fff" transform="translate(24 20)"><path id="ib" d="M-1.500 0Q-2.800-6 0-14 1.900-6 1.500 0z"/><use href="#ib" transform="rotate(120)"/><use href="#ib" transform="rotate(240)"/><circle r="2.400"/></g></svg></span><span data-i18n="renewable">Renewable energy</span></li>
+        <li><span class="orb glass"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 7 13 27h9l-2 14 15-21h-9.500z" fill="#fff"/></svg></span><span data-i18n="markets">Power markets</span></li>
+        <li><span class="orb glass"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><rect x="13" y="12" width="22" height="7" rx="1.500"/><rect x="13" y="20.500" width="22" height="7" rx="1.500"/><rect x="13" y="29" width="22" height="7" rx="1.500"/></g><g fill="#0B0B0B"><circle cx="17" cy="15.500" r="1.400"/><circle cx="17" cy="24" r="1.400"/><circle cx="17" cy="32.500" r="1.400"/><path d="M22 14.800h10v1.400H22zM22 23.300h10v1.400H22zM22 31.800h10v1.400H22z"/></g></svg></span><span data-i18n="centres">Data centres</span></li>
+      </ul>
+      <address class="contact">
+        <a class="glass smoke" data-lens="14,14" href="mailto:surajsonule@gmail.com"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><rect x="1.500" y="3.500" width="17" height="13" rx="2"/><path d="m2 5 8 6.500L18 5"/></svg>surajsonule@gmail.com</a>
+        <a class="glass smoke" data-lens="14,14" href="https://www.linkedin.com/in/surajsonule" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="3.600" cy="3.400" r="2.100"/><path d="M1.800 7h3.600v11.500H1.800zM7.600 7H11v1.600c.6-1.100 1.900-1.900 3.600-1.900 3.200 0 4.100 2 4.100 5v6.800h-3.600v-6.100c0-1.500-.3-2.700-1.800-2.700s-2.100 1.200-2.100 2.700v6.100H7.600z"/></svg>linkedin.com/in/surajsonule</a>
+        <a class="glass smoke" data-lens="14,14" href="https://github.com/surajsonule" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 5-5 5 5 5M14 5l5 5-5 5"/></svg>github.com/surajsonule</a>
+      </address>
+    </section>
+
+    <section class="projects" aria-labelledby="projects">
+      <h2 id="projects" data-i18n="projects">Projects</h2>
+      <article class="project glass blue" data-lens="60,34">
+        <h3><a href="https://surajsonule.github.io/ontario-alberta-power-price-analyzer/" target="_blank" rel="noopener" data-i18n="title">Ontario–Alberta Power Price Analyzer</a></h3>
+        <p data-i18n="about">Where is a new wind, solar or battery project better paid: on an Ontario contract or in Alberta’s open market? An interactive dashboard that answers with public IESO and AESO data.</p>
+        <figure>
+          <div class="plot"><svg id="chart" role="img" aria-label="Line chart. Alberta's monthly average power price fell from 126 dollars per megawatt-hour in January 2023 to 29 dollars in November 2026. It has been below Ontario's average contract price of 88.84 dollars every month since February 2024."></svg><div class="tip glass" id="tip"></div></div>
+          <figcaption data-i18n="caption">Monthly average price in $/MWh, January 2023 to November 2026. Sources: AESO, IESO.</figcaption>
+        </figure>
+        <div class="links">
+          <a class="open glass" data-i18n="open" href="https://surajsonule.github.io/ontario-alberta-power-price-analyzer/" target="_blank" rel="noopener">Open the live dashboard</a>
+          <a class="code glass" id="code" data-i18n="code" href="https://github.com/surajsonule/ontario-alberta-power-price-analyzer" target="_blank" rel="noopener">See the code on GitHub</a>
+        </div>
+      </article>
+      <p class="soon glass" data-lens="16,16" data-i18n="soon">More coming soon</p>
+    </section>
+  </main>
+
+  <div class="terrain" aria-hidden="true">
+  <svg class="back" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD0C8" stop-opacity=".62"/><stop offset=".45" stop-color="#E8696E" stop-opacity=".55"/><stop offset="1" stop-color="#D9545E"/></linearGradient><linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F08A8C" stop-opacity=".78"/><stop offset=".4" stop-color="#C6434F" stop-opacity=".82"/><stop offset="1" stop-color="#A52F3D"/></linearGradient></defs>
+<path d="M-8 159.6L0 157.8L8 158.0L16 156.4L24 158.0L32 161.6L40 163.9L48 166.8L56 166.6L64 167.4L72 167.0L80 167.1L88 166.9L96 164.9L104 164.5L112 165.0L120 168.4L128 171.7L136 173.9L144 179.3L152 183.0L160 188.6L168 192.3L176 195.3L184 200.3L192 201.3L200 201.5L208 203.0L216 202.6L224 199.6L232 198.9L240 196.8L248 196.0L256 194.5L264 196.6L272 198.3L280 201.4L288 204.3L296 205.2L304 206.4L312 206.7L320 206.5L328 205.4L336 204.6L344 204.0L352 201.0L360 200.8L368 199.8L376 199.7L384 202.5L392 205.0L400 208.4L408 213.5L416 219.8L424 224.3L432 231.9L440 235.4L448 241.0L456 245.5L464 246.2L472 249.3L480 250.1L488 251.7L496 251.6L504 252.7L512 255.3L520 261.0L528 264.3L536 270.1L544 276.1L552 281.5L560 284.0L568 286.0L576 287.5L584 288.3L592 285.2L600 283.4L608 280.3L616 276.5L624 269.7L632 266.6L640 260.9L648 257.2L656 255.2L664 254.4L672 251.8L680 251.3L688 248.9L696 245.4L704 241.4L712 236.2L720 230.1L728 223.6L736 218.4L744 213.5L752 205.7L760 198.8L768 196.3L776 192.9L784 190.6L792 189.1L800 190.0L808 192.0L816 192.7L824 193.4L832 192.7L840 194.4L848 191.9L856 190.7L864 189.9L872 186.3L880 185.1L888 184.7L896 183.6L904 184.0L912 183.3L920 185.1L928 186.9L936 191.3L944 193.5L952 195.9L960 199.0L968 200.0L976 199.8L984 196.7L992 193.1L1000 189.8L1008 185.4L1016 180.8L1024 177.4L1032 174.1L1040 172.7L1048 174.2L1056 175.6L1064 176.1L1072 176.6L1080 176.7L1088 175.8L1096 175.3L1104 175.7L1112 175.0L1120 171.8L1128 170.0L1136 168.1L1144 166.3L1152 165.3L1160 166.0L1168 166.7L1176 170.3L1184 173.8L1192 179.2L1200 186.1L1208 192.6L1216 197.6L1224 204.4L1232 209.0L1240 212.7L1248 213.9L1256 217.0L1264 218.8L1272 222.2L1280 225.1L1288 229.8L1296 234.5L1304 240.4L1312 245.4L1320 252.2L1328 259.1L1336 265.7L1344 269.9L1352 274.8L1360 278.0L1368 279.1L1376 279.7L1384 278.8L1392 275.6L1400 272.4L1408 268.3L1416 267.2L1424 266.5L1432 264.8L1440 264.6L1448 264.9L1456 265.4L1464 264.0L1472 264.5L1480 263.3L1488 261.4L1496 257.6L1504 253.6L1512 249.4L1520 244.0L1528 239.0L1536 232.3L1544 227.6L1552 225.1L1560 224.3L1568 223.1L1576 224.7L1584 226.5L1592 226.7L1600 228.7L1608 229.5V500H-8Z" fill="url(#far)"/><path d="M-8 159.6L0 157.8L8 158.0L16 156.4L24 158.0L32 161.6L40 163.9L48 166.8L56 166.6L64 167.4L72 167.0L80 167.1L88 166.9L96 164.9L104 164.5L112 165.0L120 168.4L128 171.7L136 173.9L144 179.3L152 183.0L160 188.6L168 192.3L176 195.3L184 200.3L192 201.3L200 201.5L208 203.0L216 202.6L224 199.6L232 198.9L240 196.8L248 196.0L256 194.5L264 196.6L272 198.3L280 201.4L288 204.3L296 205.2L304 206.4L312 206.7L320 206.5L328 205.4L336 204.6L344 204.0L352 201.0L360 200.8L368 199.8L376 199.7L384 202.5L392 205.0L400 208.4L408 213.5L416 219.8L424 224.3L432 231.9L440 235.4L448 241.0L456 245.5L464 246.2L472 249.3L480 250.1L488 251.7L496 251.6L504 252.7L512 255.3L520 261.0L528 264.3L536 270.1L544 276.1L552 281.5L560 284.0L568 286.0L576 287.5L584 288.3L592 285.2L600 283.4L608 280.3L616 276.5L624 269.7L632 266.6L640 260.9L648 257.2L656 255.2L664 254.4L672 251.8L680 251.3L688 248.9L696 245.4L704 241.4L712 236.2L720 230.1L728 223.6L736 218.4L744 213.5L752 205.7L760 198.8L768 196.3L776 192.9L784 190.6L792 189.1L800 190.0L808 192.0L816 192.7L824 193.4L832 192.7L840 194.4L848 191.9L856 190.7L864 189.9L872 186.3L880 185.1L888 184.7L896 183.6L904 184.0L912 183.3L920 185.1L928 186.9L936 191.3L944 193.5L952 195.9L960 199.0L968 200.0L976 199.8L984 196.7L992 193.1L1000 189.8L1008 185.4L1016 180.8L1024 177.4L1032 174.1L1040 172.7L1048 174.2L1056 175.6L1064 176.1L1072 176.6L1080 176.7L1088 175.8L1096 175.3L1104 175.7L1112 175.0L1120 171.8L1128 170.0L1136 168.1L1144 166.3L1152 165.3L1160 166.0L1168 166.7L1176 170.3L1184 173.8L1192 179.2L1200 186.1L1208 192.6L1216 197.6L1224 204.4L1232 209.0L1240 212.7L1248 213.9L1256 217.0L1264 218.8L1272 222.2L1280 225.1L1288 229.8L1296 234.5L1304 240.4L1312 245.4L1320 252.2L1328 259.1L1336 265.7L1344 269.9L1352 274.8L1360 278.0L1368 279.1L1376 279.7L1384 278.8L1392 275.6L1400 272.4L1408 268.3L1416 267.2L1424 266.5L1432 264.8L1440 264.6L1448 264.9L1456 265.4L1464 264.0L1472 264.5L1480 263.3L1488 261.4L1496 257.6L1504 253.6L1512 249.4L1520 244.0L1528 239.0L1536 232.3L1544 227.6L1552 225.1L1560 224.3L1568 223.1L1576 224.7L1584 226.5L1592 226.7L1600 228.7L1608 229.5" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M253.8 98.7h2.3L257.4 200.7H252.6Z" fill="#FFE3E0"/><g transform="translate(255 98.7)" fill="#FFE3E0"><g class="spin fast" style="animation-delay:-0.0s"><path d="M-2.1 0Q-5.1 -23.8 0 -59.5Q3.0 -23.8 2.1 0Z" transform="rotate(10)"/><path d="M-2.1 0Q-5.1 -23.8 0 -59.5Q3.0 -23.8 2.1 0Z" transform="rotate(130)"/><path d="M-2.1 0Q-5.1 -23.8 0 -59.5Q3.0 -23.8 2.1 0Z" transform="rotate(250)"/></g><circle r="2.7"/></g>
+<path d="M334.0 122.7h2.0L337.1 210.7H332.9Z" fill="#FFE3E0"/><g transform="translate(335 122.7)" fill="#FFE3E0"><g class="spin fast" style="animation-delay:-1.7s"><path d="M-1.8 0Q-4.3 -20.3 0 -50.8Q2.5 -20.3 1.8 0Z" transform="rotate(10)"/><path d="M-1.8 0Q-4.3 -20.3 0 -50.8Q2.5 -20.3 1.8 0Z" transform="rotate(130)"/><path d="M-1.8 0Q-4.3 -20.3 0 -50.8Q2.5 -20.3 1.8 0Z" transform="rotate(250)"/></g><circle r="2.3"/></g>
+<path d="M1011.0 103.1h1.9L1014.0 189.1H1010.0Z" fill="#FFE3E0"/><g transform="translate(1012 103.1)" fill="#FFE3E0"><g class="spin fast" style="animation-delay:-3.4s"><path d="M-1.7 0Q-4.2 -19.8 0 -49.6Q2.5 -19.8 1.7 0Z" transform="rotate(10)"/><path d="M-1.7 0Q-4.2 -19.8 0 -49.6Q2.5 -19.8 1.7 0Z" transform="rotate(130)"/><path d="M-1.7 0Q-4.2 -19.8 0 -49.6Q2.5 -19.8 1.7 0Z" transform="rotate(250)"/></g><circle r="2.2"/></g>
+<path d="M1090.9 81.6h2.3L1094.3 181.6H1089.7Z" fill="#FFE3E0"/><g transform="translate(1092 81.6)" fill="#FFE3E0"><g class="spin fast" style="animation-delay:-5.1s"><path d="M-2.0 0Q-5.0 -23.3 0 -58.3Q2.9 -23.3 2.0 0Z" transform="rotate(10)"/><path d="M-2.0 0Q-5.0 -23.3 0 -58.3Q2.9 -23.3 2.0 0Z" transform="rotate(130)"/><path d="M-2.0 0Q-5.0 -23.3 0 -58.3Q2.9 -23.3 2.0 0Z" transform="rotate(250)"/></g><circle r="2.6"/></g>
+<path d="M-8 289.9L0 286.9L8 284.8L16 281.3L24 279.3L32 277.0L40 274.3L48 267.6L56 262.0L64 255.8L72 253.5L80 250.9L88 246.9L96 249.1L104 251.9L112 254.2L120 257.2L128 258.7L136 259.9L144 263.0L152 262.6L160 262.2L168 261.1L176 258.7L184 258.3L192 257.8L200 259.5L208 260.1L216 262.0L224 263.6L232 266.0L240 266.9L248 266.3L256 267.6L264 266.7L272 263.5L280 258.8L288 252.6L296 247.1L304 243.4L312 240.5L320 242.4L328 243.5L336 247.6L344 249.9L352 254.9L360 258.5L368 257.8L376 258.3L384 261.6L392 262.1L400 265.2L408 266.2L416 267.5L424 273.3L432 280.8L440 286.9L448 293.4L456 301.4L464 311.2L472 318.1L480 320.6L488 322.8L496 323.4L504 323.2L512 325.8L520 325.0L528 326.4L536 327.7L544 328.5L552 332.1L560 332.7L568 335.2L576 334.0L584 333.2L592 329.8L600 325.5L608 323.0L616 318.4L624 311.5L632 308.1L640 302.8L648 300.2L656 301.0L664 301.4L672 300.1L680 303.3L688 302.1L696 301.0L704 301.3L712 298.5L720 295.4L728 291.6L736 288.8L744 289.3L752 289.0L760 291.4L768 293.6L776 296.6L784 301.6L792 303.2L800 304.2L808 304.8L816 300.6L824 295.7L832 293.2L840 289.0L848 282.2L856 276.3L864 274.0L872 272.8L880 268.7L888 268.8L896 267.9L904 264.9L912 260.6L920 254.4L928 247.6L936 244.5L944 237.3L952 232.8L960 227.3L968 225.9L976 224.9L984 224.4L992 225.5L1000 230.2L1008 232.3L1016 235.6L1024 240.0L1032 244.4L1040 246.5L1048 246.7L1056 249.9L1064 249.9L1072 250.8L1080 254.4L1088 260.1L1096 265.0L1104 271.5L1112 278.9L1120 286.3L1128 290.4L1136 294.4L1144 298.7L1152 301.0L1160 300.1L1168 298.7L1176 296.9L1184 293.8L1192 291.9L1200 291.5L1208 296.0L1216 299.0L1224 302.8L1232 301.7L1240 303.4L1248 303.0L1256 302.7L1264 299.5L1272 299.1L1280 294.3L1288 293.2L1296 293.9L1304 296.4L1312 299.3L1320 303.3L1328 308.5L1336 314.4L1344 317.4L1352 321.6L1360 325.5L1368 327.6L1376 326.7L1384 327.2L1392 327.6L1400 326.9L1408 327.3L1416 327.6L1424 329.8L1432 332.5L1440 332.9L1448 335.5L1456 338.0L1464 337.6L1472 334.5L1480 328.3L1488 322.8L1496 315.6L1504 307.7L1512 302.1L1520 293.9L1528 290.3L1536 284.4L1544 282.4L1552 280.0L1560 276.4L1568 274.6L1576 270.7L1584 266.5L1592 262.7L1600 255.3L1608 247.9V500H-8Z" fill="url(#mid)"/><path d="M-8 289.9L0 286.9L8 284.8L16 281.3L24 279.3L32 277.0L40 274.3L48 267.6L56 262.0L64 255.8L72 253.5L80 250.9L88 246.9L96 249.1L104 251.9L112 254.2L120 257.2L128 258.7L136 259.9L144 263.0L152 262.6L160 262.2L168 261.1L176 258.7L184 258.3L192 257.8L200 259.5L208 260.1L216 262.0L224 263.6L232 266.0L240 266.9L248 266.3L256 267.6L264 266.7L272 263.5L280 258.8L288 252.6L296 247.1L304 243.4L312 240.5L320 242.4L328 243.5L336 247.6L344 249.9L352 254.9L360 258.5L368 257.8L376 258.3L384 261.6L392 262.1L400 265.2L408 266.2L416 267.5L424 273.3L432 280.8L440 286.9L448 293.4L456 301.4L464 311.2L472 318.1L480 320.6L488 322.8L496 323.4L504 323.2L512 325.8L520 325.0L528 326.4L536 327.7L544 328.5L552 332.1L560 332.7L568 335.2L576 334.0L584 333.2L592 329.8L600 325.5L608 323.0L616 318.4L624 311.5L632 308.1L640 302.8L648 300.2L656 301.0L664 301.4L672 300.1L680 303.3L688 302.1L696 301.0L704 301.3L712 298.5L720 295.4L728 291.6L736 288.8L744 289.3L752 289.0L760 291.4L768 293.6L776 296.6L784 301.6L792 303.2L800 304.2L808 304.8L816 300.6L824 295.7L832 293.2L840 289.0L848 282.2L856 276.3L864 274.0L872 272.8L880 268.7L888 268.8L896 267.9L904 264.9L912 260.6L920 254.4L928 247.6L936 244.5L944 237.3L952 232.8L960 227.3L968 225.9L976 224.9L984 224.4L992 225.5L1000 230.2L1008 232.3L1016 235.6L1024 240.0L1032 244.4L1040 246.5L1048 246.7L1056 249.9L1064 249.9L1072 250.8L1080 254.4L1088 260.1L1096 265.0L1104 271.5L1112 278.9L1120 286.3L1128 290.4L1136 294.4L1144 298.7L1152 301.0L1160 300.1L1168 298.7L1176 296.9L1184 293.8L1192 291.9L1200 291.5L1208 296.0L1216 299.0L1224 302.8L1232 301.7L1240 303.4L1248 303.0L1256 302.7L1264 299.5L1272 299.1L1280 294.3L1288 293.2L1296 293.9L1304 296.4L1312 299.3L1320 303.3L1328 308.5L1336 314.4L1344 317.4L1352 321.6L1360 325.5L1368 327.6L1376 326.7L1384 327.2L1392 327.6L1400 326.9L1408 327.3L1416 327.6L1424 329.8L1432 332.5L1440 332.9L1448 335.5L1456 338.0L1464 337.6L1472 334.5L1480 328.3L1488 322.8L1496 315.6L1504 307.7L1512 302.1L1520 293.9L1528 290.3L1536 284.4L1544 282.4L1552 280.0L1560 276.4L1568 274.6L1576 270.7L1584 266.5L1592 262.7L1600 255.3L1608 247.9" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg>
+  <svg class="front" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34343A"/><stop offset=".3" stop-color="#17171A"/><stop offset=".62" stop-color="#0B0B0B"/></linearGradient><linearGradient id="pv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0F3A8C"/><stop offset=".55" stop-color="#2F66D0"/><stop offset="1" stop-color="#A9C6FF"/></linearGradient><linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A41"/><stop offset=".35" stop-color="#121214"/><stop offset="1" stop-color="#0B0B0B"/></linearGradient></defs>
+<path d="M-277.0 183.2Q-137.0 217.2 3.0 183.2M-243.0 183.2Q-103.0 217.2 37.0 183.2M-285.0 217.4Q-145.0 251.4 -5.0 217.4M-235.0 217.4Q-95.0 251.4 45.0 217.4M-279.0 251.6Q-139.0 285.6 1.0 251.6M-241.0 251.6Q-101.0 285.6 39.0 251.6" fill="none" stroke="#0B0B0B" stroke-width="1.3"/>
+<path d="M3.0 183.2Q143.0 230.0 283.0 208.7M37.0 183.2Q177.0 230.0 317.0 208.7M-5.0 217.4Q135.0 263.8 275.0 242.2M45.0 217.4Q185.0 263.8 325.0 242.2M1.0 251.6Q141.0 297.6 281.0 275.7M39.0 251.6Q179.0 297.6 319.0 275.7" fill="none" stroke="#0B0B0B" stroke-width="1.3"/>
+<path d="M283.0 208.7Q425.5 249.5 568.0 222.4M317.0 208.7Q459.5 249.5 602.0 222.4M275.0 242.2Q417.5 282.3 560.0 254.4M325.0 242.2Q467.5 282.3 610.0 254.4M281.0 275.7Q423.5 315.1 566.0 286.4M319.0 275.7Q461.5 315.1 604.0 286.4" fill="none" stroke="#0B0B0B" stroke-width="1.3"/>
+<path d="M568.0 222.4Q721.5 248.9 875.0 207.4M602.0 222.4Q755.5 248.9 909.0 207.4M560.0 254.4Q713.5 279.3 867.0 236.2M610.0 254.4Q763.5 279.3 917.0 236.2M566.0 286.4Q719.5 309.7 873.0 265.0M604.0 286.4Q757.5 309.7 911.0 265.0" fill="none" stroke="#0B0B0B" stroke-width="1.3"/>
+<path d="M2.5 372.0L15.0 250.4L20.0 166.8L25.0 250.4L37.5 372.0M2.5 364.4L35.0 332.1M37.5 364.4L5.1 332.1M5.1 332.1L32.7 303.6M35.0 332.1L7.3 303.6M7.3 303.6L30.6 277.0M32.7 303.6L9.4 277.0M9.4 277.0L25.0 250.4M30.6 277.0L15.0 250.4M15.0 250.4L25.0 227.6M25.0 250.4L15.0 227.6M15.0 227.6L25.0 204.8M25.0 227.6L15.0 204.8M15.0 204.8L25.0 183.9M25.0 204.8L15.0 183.9M3.0 178.2H37.0M3.0 178.2v5M37.0 178.2v5M-5.0 212.4H45.0M-5.0 212.4v5M45.0 212.4v5M1.0 246.6H39.0M1.0 246.6v5M39.0 246.6v5" fill="none" stroke="#0B0B0B" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M282.5 393.4L295.0 274.4L300.0 192.6L305.0 274.4L317.5 393.4M282.5 386.0L314.9 354.4M317.5 386.0L285.1 354.4M285.1 354.4L312.7 326.5M314.9 354.4L287.3 326.5M287.3 326.5L310.6 300.4M312.7 326.5L289.4 300.4M289.4 300.4L305.0 274.4M310.6 300.4L295.0 274.4M295.0 274.4L305.0 252.1M305.0 274.4L295.0 252.1M295.0 252.1L305.0 229.8M305.0 252.1L295.0 229.8M295.0 229.8L305.0 209.3M305.0 229.8L295.0 209.3M283.0 203.7H317.0M283.0 203.7v5M317.0 203.7v5M275.0 237.2H325.0M275.0 237.2v5M325.0 237.2v5M281.0 270.7H319.0M281.0 270.7v5M319.0 270.7v5" fill="none" stroke="#0B0B0B" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M567.5 398.9L580.0 285.0L585.0 206.7L590.0 285.0L602.5 398.9M567.5 391.8L600.0 361.5M602.5 391.8L570.0 361.5M570.0 361.5L597.7 334.8M600.0 361.5L572.3 334.8M572.3 334.8L595.6 309.9M597.7 334.8L574.4 309.9M574.4 309.9L590.0 285.0M595.6 309.9L580.0 285.0M580.0 285.0L590.0 263.6M590.0 285.0L580.0 263.6M580.0 263.6L590.0 242.3M590.0 263.6L580.0 242.3M580.0 242.3L590.0 222.7M590.0 242.3L580.0 222.7M568.0 217.4H602.0M568.0 217.4v5M602.0 217.4v5M560.0 249.4H610.0M560.0 249.4v5M610.0 249.4v5M566.0 281.4H604.0M566.0 281.4v5M604.0 281.4v5" fill="none" stroke="#0B0B0B" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M874.5 365.6L887.0 263.2L892.0 192.8L897.0 263.2L909.5 365.6M874.5 359.2L907.0 332.0M909.5 359.2L877.0 332.0M877.0 332.0L904.7 308.0M907.0 332.0L879.3 308.0M879.3 308.0L902.6 285.6M904.7 308.0L881.4 285.6M881.4 285.6L897.0 263.2M902.6 285.6L887.0 263.2M887.0 263.2L897.0 244.0M897.0 263.2L887.0 244.0M887.0 244.0L897.0 224.8M897.0 244.0L887.0 224.8M887.0 224.8L897.0 207.2M897.0 224.8L887.0 207.2M875.0 202.4H909.0M875.0 202.4v5M909.0 202.4v5M867.0 231.2H917.0M867.0 231.2v5M917.0 231.2v5M873.0 260.0H911.0M873.0 260.0v5M911.0 260.0v5" fill="none" stroke="#0B0B0B" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M661 374V352M679 374V342" stroke="#0B0B0B" stroke-width="3"/><path d="M652 358L683 330L691 335L660 363Z" fill="url(#pv)" stroke="#E4EDFF" stroke-width="1.1" stroke-linejoin="round"/><path d="M662.3 348.7l8 5M672.7 339.3l8 5M656 360.5l31 -28" stroke="#DCE8FF" stroke-opacity=".7" stroke-width="1"/>
+<path d="M704 374V352M722 374V342" stroke="#0B0B0B" stroke-width="3"/><path d="M695 358L726 330L734 335L703 363Z" fill="url(#pv)" stroke="#E4EDFF" stroke-width="1.1" stroke-linejoin="round"/><path d="M705.3 348.7l8 5M715.7 339.3l8 5M699 360.5l31 -28" stroke="#DCE8FF" stroke-opacity=".7" stroke-width="1"/>
+<path d="M747 374V352M765 374V342" stroke="#0B0B0B" stroke-width="3"/><path d="M738 358L769 330L777 335L746 363Z" fill="url(#pv)" stroke="#E4EDFF" stroke-width="1.1" stroke-linejoin="round"/><path d="M748.3 348.7l8 5M758.7 339.3l8 5M742 360.5l31 -28" stroke="#DCE8FF" stroke-opacity=".7" stroke-width="1"/>
+<path d="M790 374V352M808 374V342" stroke="#0B0B0B" stroke-width="3"/><path d="M781 358L812 330L820 335L789 363Z" fill="url(#pv)" stroke="#E4EDFF" stroke-width="1.1" stroke-linejoin="round"/><path d="M791.3 348.7l8 5M801.7 339.3l8 5M785 360.5l31 -28" stroke="#DCE8FF" stroke-opacity=".7" stroke-width="1"/>
+<path d="M833 374V352M851 374V342" stroke="#0B0B0B" stroke-width="3"/><path d="M824 358L855 330L863 335L832 363Z" fill="url(#pv)" stroke="#E4EDFF" stroke-width="1.1" stroke-linejoin="round"/><path d="M834.3 348.7l8 5M844.7 339.3l8 5M828 360.5l31 -28" stroke="#DCE8FF" stroke-opacity=".7" stroke-width="1"/>
+<path d="M930 372V296q0-8 8-8H1032q8 0 8 8V372Z" fill="url(#hall)" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><path d="M1040 372V300H1110q8 0 8 8V372Z" fill="url(#hall)" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><path d="M944 288v-9h20v9M974 288v-9h20v9M1004 288v-9h20v9M1056 300v-8h18v8M1084 300v-8h18v8" fill="#0B0B0B"/>
+<rect x="941.0" y="299" width="7.5" height="4.500" rx="2.200" fill="#FFC83D"/>
+<rect x="952.5" y="299" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="964.0" y="299" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="975.5" y="299" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="987.0" y="299" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="998.5" y="299" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1010.0" y="299" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1021.5" y="299" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="941.0" y="311" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="952.5" y="311" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="964.0" y="311" width="7.5" height="4.500" rx="2.200" fill="#FFC83D"/>
+<rect x="975.5" y="311" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="987.0" y="311" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="998.5" y="311" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1010.0" y="311" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1021.5" y="311" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="941.0" y="323" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="952.5" y="323" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="964.0" y="323" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="975.5" y="323" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="987.0" y="323" width="7.5" height="4.500" rx="2.200" fill="#FFC83D"/>
+<rect x="998.5" y="323" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1010.0" y="323" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1021.5" y="323" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="941.0" y="335" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="952.5" y="335" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="964.0" y="335" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="975.5" y="335" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="987.0" y="335" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="998.5" y="335" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1010.0" y="335" width="7.5" height="4.500" rx="2.200" fill="#FFC83D"/>
+<rect x="1021.5" y="335" width="7.5" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1050.0" y="311" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1062.5" y="311" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1075.0" y="311" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1087.5" y="311" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1100.0" y="311" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1050.0" y="323" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1062.5" y="323" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1075.0" y="323" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1087.5" y="323" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1100.0" y="323" width="8" height="4.500" rx="2.200" fill="#FFC83D"/>
+<rect x="1050.0" y="335" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1062.5" y="335" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1075.0" y="335" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1087.5" y="335" width="8" height="4.500" rx="2.200" fill="#FFC83D"/>
+<rect x="1100.0" y="335" width="8" height="4.500" rx="2.200" fill="#00D8BF"/>
+<rect x="1166" y="328" width="29" height="44" rx="6" fill="url(#hall)" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><path d="M1182 333l-7 11h5l-2 9 8-12h-5z" fill="#FFC83D"/>
+<rect x="1200" y="328" width="29" height="44" rx="6" fill="url(#hall)" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><path d="M1216 333l-7 11h5l-2 9 8-12h-5z" fill="#FFC83D"/>
+<rect x="1234" y="328" width="29" height="44" rx="6" fill="url(#hall)" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><path d="M1250 333l-7 11h5l-2 9 8-12h-5z" fill="#FFC83D"/>
+<path d="M1430.2 266.0h3.6L1435.8 422.0H1428.2Z" fill="#0B0B0B"/><g transform="translate(1432 266.0)" fill="#0B0B0B"><g class="spin fast" style="animation-delay:-0.0s"><path d="M-3.3 0Q-7.9 -37.2 0 -93.0Q4.7 -37.2 3.3 0Z" transform="rotate(10)"/><path d="M-3.3 0Q-7.9 -37.2 0 -93.0Q4.7 -37.2 3.3 0Z" transform="rotate(130)"/><path d="M-3.3 0Q-7.9 -37.2 0 -93.0Q4.7 -37.2 3.3 0Z" transform="rotate(250)"/></g><circle r="4.2"/></g>
+<path d="M1530.5 271.2h3.0L1535.1 401.2H1528.9Z" fill="#0B0B0B"/><g transform="translate(1532 271.2)" fill="#0B0B0B"><g class="spin fast" style="animation-delay:-2.3s"><path d="M-2.7 0Q-6.5 -30.8 0 -76.9Q3.8 -30.8 2.7 0Z" transform="rotate(10)"/><path d="M-2.7 0Q-6.5 -30.8 0 -76.9Q3.8 -30.8 2.7 0Z" transform="rotate(130)"/><path d="M-2.7 0Q-6.5 -30.8 0 -76.9Q3.8 -30.8 2.7 0Z" transform="rotate(250)"/></g><circle r="3.5"/></g>
+<path d="M-8 343.3L0 349.0L8 353.5L16 359.0L24 361.8L32 365.5L40 370.9L48 373.8L56 377.8L64 377.9L72 378.5L80 382.8L88 383.6L96 384.5L104 386.6L112 385.6L120 383.5L128 387.5L136 389.6L144 392.3L152 394.7L160 399.5L168 399.5L176 402.6L184 402.4L192 403.6L200 404.5L208 402.2L216 398.4L224 397.3L232 397.0L240 394.7L248 391.3L256 389.6L264 385.0L272 381.8L280 380.9L288 383.8L296 382.3L304 381.7L312 382.1L320 382.7L328 385.4L336 389.5L344 393.9L352 393.5L360 393.3L368 392.2L376 391.1L384 393.0L392 392.2L400 389.5L408 386.8L416 389.7L424 391.5L432 394.2L440 393.1L448 395.6L456 400.8L464 403.1L472 407.8L480 406.4L488 411.2L496 408.3L504 408.4L512 405.3L520 407.3L528 406.6L536 406.6L544 404.1L552 402.2L560 397.3L568 396.2L576 393.3L584 388.0L592 386.7L600 381.0L608 375.7L616 371.6L624 369.5L632 367.4L640 366.5L648 366.0L656 366.0L664 366.0L672 366.0L680 366.0L688 366.0L696 366.0L704 366.0L712 366.0L720 366.0L728 366.0L736 366.0L744 366.0L752 366.0L760 366.0L768 366.0L776 366.0L784 366.0L792 366.0L800 366.0L808 366.0L816 366.0L824 366.0L832 366.0L840 366.0L848 366.0L856 366.0L864 365.8L872 363.5L880 359.7L888 356.2L896 354.2L904 352.5L912 352.6L920 352.1L928 352.0L936 352.0L944 352.0L952 352.0L960 352.0L968 352.0L976 352.0L984 352.0L992 352.0L1000 352.0L1008 352.0L1016 352.0L1024 352.0L1032 352.0L1040 352.0L1048 352.0L1056 352.0L1064 352.0L1072 352.0L1080 352.0L1088 352.0L1096 352.0L1104 352.5L1112 353.5L1120 354.9L1128 356.7L1136 358.3L1144 360.0L1152 361.2L1160 361.9L1168 362.0L1176 362.0L1184 362.0L1192 362.0L1200 362.0L1208 362.0L1216 362.0L1224 362.0L1232 362.0L1240 362.0L1248 362.0L1256 362.0L1264 362.1L1272 363.5L1280 366.4L1288 370.4L1296 374.4L1304 379.1L1312 384.1L1320 392.2L1328 396.5L1336 396.8L1344 400.4L1352 401.8L1360 406.9L1368 410.5L1376 416.3L1384 416.7L1392 420.9L1400 419.5L1408 422.8L1416 421.6L1424 416.0L1432 416.0L1440 411.2L1448 407.5L1456 402.6L1464 403.0L1472 397.8L1480 398.2L1488 396.1L1496 396.7L1504 394.6L1512 392.1L1520 396.0L1528 396.7L1536 393.7L1544 396.4L1552 396.9L1560 391.4L1568 385.8L1576 384.7L1584 379.7L1592 379.2L1600 376.1L1608 375.1V500H-8Z" fill="url(#rock)"/><path d="M-8 343.3L0 349.0L8 353.5L16 359.0L24 361.8L32 365.5L40 370.9L48 373.8L56 377.8L64 377.9L72 378.5L80 382.8L88 383.6L96 384.5L104 386.6L112 385.6L120 383.5L128 387.5L136 389.6L144 392.3L152 394.7L160 399.5L168 399.5L176 402.6L184 402.4L192 403.6L200 404.5L208 402.2L216 398.4L224 397.3L232 397.0L240 394.7L248 391.3L256 389.6L264 385.0L272 381.8L280 380.9L288 383.8L296 382.3L304 381.7L312 382.1L320 382.7L328 385.4L336 389.5L344 393.9L352 393.5L360 393.3L368 392.2L376 391.1L384 393.0L392 392.2L400 389.5L408 386.8L416 389.7L424 391.5L432 394.2L440 393.1L448 395.6L456 400.8L464 403.1L472 407.8L480 406.4L488 411.2L496 408.3L504 408.4L512 405.3L520 407.3L528 406.6L536 406.6L544 404.1L552 402.2L560 397.3L568 396.2L576 393.3L584 388.0L592 386.7L600 381.0L608 375.7L616 371.6L624 369.5L632 367.4L640 366.5L648 366.0L656 366.0L664 366.0L672 366.0L680 366.0L688 366.0L696 366.0L704 366.0L712 366.0L720 366.0L728 366.0L736 366.0L744 366.0L752 366.0L760 366.0L768 366.0L776 366.0L784 366.0L792 366.0L800 366.0L808 366.0L816 366.0L824 366.0L832 366.0L840 366.0L848 366.0L856 366.0L864 365.8L872 363.5L880 359.7L888 356.2L896 354.2L904 352.5L912 352.6L920 352.1L928 352.0L936 352.0L944 352.0L952 352.0L960 352.0L968 352.0L976 352.0L984 352.0L992 352.0L1000 352.0L1008 352.0L1016 352.0L1024 352.0L1032 352.0L1040 352.0L1048 352.0L1056 352.0L1064 352.0L1072 352.0L1080 352.0L1088 352.0L1096 352.0L1104 352.5L1112 353.5L1120 354.9L1128 356.7L1136 358.3L1144 360.0L1152 361.2L1160 361.9L1168 362.0L1176 362.0L1184 362.0L1192 362.0L1200 362.0L1208 362.0L1216 362.0L1224 362.0L1232 362.0L1240 362.0L1248 362.0L1256 362.0L1264 362.1L1272 363.5L1280 366.4L1288 370.4L1296 374.4L1304 379.1L1312 384.1L1320 392.2L1328 396.5L1336 396.8L1344 400.4L1352 401.8L1360 406.9L1368 410.5L1376 416.3L1384 416.7L1392 420.9L1400 419.5L1408 422.8L1416 421.6L1424 416.0L1432 416.0L1440 411.2L1448 407.5L1456 402.6L1464 403.0L1472 397.8L1480 398.2L1488 396.1L1496 396.7L1504 394.6L1512 392.1L1520 396.0L1528 396.7L1536 393.7L1544 396.4L1552 396.9L1560 391.4L1568 385.8L1576 384.7L1584 379.7L1592 379.2L1600 376.1L1608 375.1" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M24 384.2L32 388.1L40 393.5L48 396.4L56 400.4L64 400.4L72 400.9L80 405.1L88 405.6L96 406.3L104 408.0L112 406.8L120 404.3L128 407.9L136 409.6L144 411.9L152 413.9L160 418.2L168 417.6L176 420.3L184 419.6L192 420.3L200 420.8L208 418.0L216 413.8L224 412.3L232 411.5L240 408.9L248 405.2L256 403.1L264 398.2L272 394.9L280 393.8L288 396.6L296 395.0L304 394.3L312 394.7L320 395.4L328 398.2L336 402.4L344 406.9L352 406.8L360 406.8M376 405.3L384 407.5L392 407.1L400 404.9L408 402.6L416 406.0L424 408.2L432 411.4L440 410.8L448 413.8L456 419.4L464 422.2L472 427.3L480 426.4L488 431.6L496 429.1L504 429.6L512 426.7M584 410.5L592 409.1L600 403.2L608 397.8L616 393.4L624 391.1M752 380.6M832 378.6M872 376.8L880 373.2L888 370.0L896 368.3L904 367.0L912 367.5L920 367.4L928 367.7L936 368.2L944 368.6L952 369.1L960 369.6M1016 372.7L1024 373.1L1032 373.4L1040 373.7L1048 374.0L1056 374.2L1064 374.3M1312 397.2L1320 405.2L1328 409.3L1336 409.5L1344 413.0M1408 436.5L1416 435.7M1544 417.4" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M0 391.9L8 396.2L16 401.5L24 404.0L32 407.6L40 412.6L48 415.2L56 418.8L64 418.6L72 418.8L80 422.8L88 423.1L96 423.6L104 425.3L112 423.9L120 421.4L128 425.0L136 426.6L144 428.9M280 414.4L288 417.4L296 416.1L304 415.6L312 416.2L320 417.1L328 420.0L336 424.4L344 429.0L352 429.0L360 429.1L368 428.4L376 427.8L384 430.0L392 429.6L400 427.3L408 425.1L416 428.4L424 430.6L432 433.7L440 433.0L448 435.9L456 441.4L464 444.1L472 449.1L480 448.1L488 453.2L496 450.5L504 450.9L512 448.0L520 450.3L528 449.7L536 449.8L544 447.5L552 445.6L560 440.7L568 439.6L576 436.6L584 431.2L592 429.9L600 424.0L608 418.5L616 414.2L624 411.9L632 409.5M648 407.5L656 407.2L664 406.8L672 406.5L680 406.1L688 405.7L696 405.3L704 404.9L712 404.4L720 404.0L728 403.6L736 403.2L744 402.8L752 402.4L760 402.0L768 401.7L776 401.3L784 401.0L792 400.7L800 400.5L808 400.2L816 400.0L824 399.8L832 399.7L840 399.6L848 399.5L856 399.4L864 399.2L872 397.0L880 393.2L888 389.8L896 387.9L904 386.4L912 386.6L920 386.3L928 386.5M1008 390.1L1016 390.5L1024 390.9L1032 391.3L1040 391.7L1048 392.1L1056 392.5L1064 392.9L1072 393.2L1080 393.6L1088 393.9L1096 394.2L1104 394.9L1112 396.1L1120 397.8L1128 399.8L1136 401.5L1144 403.2L1152 404.5L1160 405.2L1168 405.4L1176 405.4L1184 405.3L1192 405.2L1200 405.1M1232 404.2L1240 404.0L1248 403.7L1256 403.3L1264 403.0L1272 404.1L1280 406.7L1288 410.2L1296 413.8L1304 418.1L1312 422.7L1320 430.4L1328 434.3L1336 434.2L1344 437.4L1352 438.4L1360 443.1L1368 446.3M1456 436.0L1464 436.4" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M64 438.2L72 438.4L80 442.4L88 442.9L96 443.6L104 445.3L112 444.2L120 441.8L128 445.6L136 447.5L144 450.1L152 452.4L160 457.1L168 456.9L176 460.0L184 459.8L192 461.0L200 462.0L208 459.7L216 456.0L224 455.0L232 454.8L240 452.7L248 449.5L256 447.9L264 443.6L272 440.7L280 440.0L288 443.2L296 442.0L304 441.7L312 442.4L320 443.4L328 446.5M368 455.1L376 454.4M464 469.6L472 474.5L480 473.3L488 478.2L496 475.4L504 475.7L512 472.6L520 474.7L528 474.0L536 474.0L544 471.5M648 430.7L656 430.4L664 430.0L672 429.7L680 429.3L688 429.0L696 428.6L704 428.2L712 427.9L720 427.5L728 427.1L736 426.8L744 426.4L752 426.1L760 425.8L768 425.5L776 425.2L784 424.9L792 424.7L800 424.4L808 424.2L816 424.0L824 423.9L832 423.7L840 423.6L848 423.5L856 423.5L864 423.2L872 420.9L880 417.1L888 413.7L896 411.8M936 410.2L944 410.5L952 410.7L960 411.0L968 411.2L976 411.5L984 411.8L992 412.2L1000 412.5L1008 412.8L1016 413.2L1024 413.5L1032 413.9M1160 428.7L1168 429.0L1176 429.1L1184 429.2L1192 429.3L1200 429.4L1208 429.4L1216 429.4L1224 429.4L1232 429.3L1240 429.3L1248 429.2L1256 429.0L1264 428.9L1272 430.2M1328 461.4L1336 461.4L1344 464.6L1352 465.7L1360 470.5L1368 473.7L1376 479.1L1384 479.2L1392 483.0L1400 481.2M1536 451.1L1544 453.8L1552 454.3L1560 448.8" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M160 485.0L168 485.1L176 488.5L184 488.5L192 489.9L200 491.1L208 489.1L216 485.5L224 484.8M320 474.0L328 477.0L336 481.3L344 486.0L352 485.9L360 486.0L368 485.2L376 484.3L384 486.4L392 485.8L400 483.3L408 480.8L416 483.8L424 485.8L432 488.6L440 487.6L448 490.1M464 497.7L472 502.4L480 501.0L488 505.7L496 502.8L504 502.8L512 499.6L520 501.5L528 500.6L536 500.5L544 497.9M984 439.2M1008 440.1L1016 440.4L1024 440.7L1032 441.1L1040 441.4L1048 441.7L1056 442.0L1064 442.4L1072 442.7L1080 443.0L1088 443.3L1096 443.6L1104 444.4L1112 445.7M1128 449.5L1136 451.3L1144 453.2L1152 454.6L1160 455.5L1168 455.8L1176 456.0L1184 456.1L1192 456.3M1296 468.4L1304 472.9L1312 477.7L1320 485.7L1328 489.8L1336 489.8L1344 493.2L1352 494.4L1360 499.2L1368 502.5L1376 508.0L1384 508.1L1392 512.0L1400 510.3L1408 513.2L1416 511.7L1424 505.7L1432 505.5L1440 500.3L1448 496.3L1456 491.1L1464 491.2L1472 485.6L1480 485.8L1488 483.4L1496 483.6" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M-8 458.4L0 464.2L8 468.8L16 474.4L24 477.3L32 481.2L40 486.7L48 489.8L56 494.0L64 494.3L72 495.1L80 499.7L88 500.6L96 501.8L104 504.1L112 503.4L120 501.6L128 505.9L136 508.2L144 511.2L152 514.0L160 519.0L168 519.3L176 522.7L184 522.8L192 524.3L200 525.5L208 523.5L216 519.9L224 519.2M264 508.1L272 505.2L280 504.4L288 507.6L296 506.3L304 505.8L312 506.3L320 507.2M336 514.2L344 518.6L352 518.3L360 518.2L368 517.2L376 516.1M408 511.7L416 514.6L424 516.3L432 518.9M792 481.0L800 481.0L808 481.0L816 481.0L824 481.0L832 481.1L840 481.1L848 481.2L856 481.3L864 481.2L872 479.1L880 475.4L888 472.0L896 470.2L904 468.7L912 469.0L920 468.7L928 468.8L936 469.0L944 469.3L952 469.5L960 469.8L968 470.1L976 470.3L984 470.6L992 470.9L1000 471.2L1008 471.5L1016 471.8L1024 472.1L1032 472.4L1040 472.7L1048 473.0M1168 486.4L1176 486.6L1184 486.7L1192 486.8L1200 486.8L1208 486.9L1216 487.0L1224 487.0L1232 487.0L1240 487.0L1248 487.0L1256 486.9L1264 486.9L1272 488.3L1280 491.1L1288 495.0L1296 498.8L1304 503.4L1312 508.2L1320 516.2L1328 520.3L1336 520.4L1344 523.8L1352 525.0L1360 529.9L1368 533.2L1376 538.8L1384 538.9L1392 542.9L1400 541.2L1408 544.1L1416 542.7L1424 536.8L1432 536.5L1440 531.4L1448 527.4L1456 522.2L1464 522.3L1472 516.8L1480 517.0L1488 514.6L1496 514.8L1504 512.5L1512 509.8L1520 513.4L1528 513.8M1552 513.3L1560 507.7L1568 501.8L1576 500.6" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  </div>
+  <footer>© 2026 Suraj S. Sonule</footer>
+</div>
+
+<script>
+{
+  // Alberta monthly average pool price, $/MWh, from January 2023 (AESO). Ontario: LT2 energy contract average (IESO).
+  const alberta = [126.13, 123.50, 174.63, 142.34, 152.85, 184.41, 155.00, 186.80, 111.74, 99.34, 93.82, 52.05, 152.78, 80.75, 63.13, 68.61, 35.37, 31.85, 88.62, 34.26, 42.80, 57.62, 71.20, 26.35, 30.36, 55.77, 34.76, 33.69, 40.99, 46.75, 31.19, 50.35, 73.05, 32.88, 57.64, 39.00, 39.44, 22.39, 33.68, 27.61, 42.98, 17.36, 31.26, 45.71, 29.40, 51.33, 28.93];
+  const ontario = 88.84;
+
+  // The English text is in the page itself. This is the French version, plus the words the chart needs in both.
+  const fr = {
+    nav: 'Principale', home: 'Accueil',
+    role: 'Analyste bilingue (anglais\u2011français) en études de marché',
+    specialist: 'Spécialiste en',
+    renewable: 'Énergies renouvelables', markets: 'Marchés de l’électricité', centres: 'Centres de données',
+    projects: 'Projets', title: 'Analyseur des prix de l’électricité Ontario–Alberta',
+    about: 'Où un nouveau projet éolien, solaire ou de stockage est-il mieux payé\u00a0: sous contrat en Ontario ou sur le marché ouvert de l’Alberta? Un tableau de bord interactif qui répond avec les données publiques de la SIERE et de l’AESO.',
+    caption: 'Prix mensuel moyen en $/MWh, de janvier 2023 à novembre 2026. Sources\u00a0: AESO, SIERE.',
+    open: 'Ouvrir le tableau de bord (en anglais)', code: 'Voir le code sur GitHub', soon: 'D’autres projets à venir'
+  };
+  const words = {
+    en: { locale: 'en-CA', name: 'English', button: 'Language: English', alberta: 'Alberta market price', ontario: 'Ontario contract average', narrow: 290, albertaShort: 'Alberta market price', short: 'Ontario contract', tiny: 'Ontario contract',
+      description: document.querySelector('meta[name=description]').content,
+      chart: document.getElementById('chart').getAttribute('aria-label'),
+      code: 'https://github.com/surajsonule/ontario-alberta-power-price-analyzer' },
+    fr: { locale: 'fr-CA', name: 'Français', button: 'Langue\u00a0: français', alberta: 'Prix du marché en Alberta', ontario: 'Moyenne des contrats en Ontario', narrow: 380, albertaShort: 'Prix en Alberta', short: 'Contrats en Ontario', tiny: 'Contrats (Ont.)',
+      description: 'Suraj S. Sonule, analyste bilingue (anglais-français) en études de marché. Spécialiste des énergies renouvelables, des marchés de l’électricité et des centres de données.',
+      chart: 'Graphique linéaire. Le prix mensuel moyen de l’électricité en Alberta est passé de 126 $ le mégawattheure en janvier 2023 à 29 $ en novembre 2026. Il est inférieur au prix moyen des contrats en Ontario, 88,84 $, chaque mois depuis février 2024.',
+      code: 'https://github.com/surajsonule/ontario-alberta-power-price-analyzer/blob/main/README_FR.md' }
+  };
+  let lang = 'en', money, dollars, month;
+  const svg = document.getElementById('chart'), tip = document.getElementById('tip');
+  const L = 48, R = 6, T = 14, B = 26, top = 200;
+  let W, H, x, y;
+  const label = i => month.format(new Date(Date.UTC(2023, i, 15)));
+
+  function draw() {
+    W = svg.clientWidth; H = svg.clientHeight;
+    if (!W) return;
+    x = i => L + i * (W - L - R) / (alberta.length - 1);
+    y = v => T + (top - v) * (H - T - B) / top;
+    const grid = [0, 50, 100, 150, 200].map(v =>
+      `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" stroke-opacity="${v ? .14 : .45}"/>
+       <text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${dollars.format(v)}</text>`).join('');
+    const years = [0, 12, 24, 36].map(i => `<text x="${x(i)}" y="${H - 6}">${2023 + i / 12}</text>`).join('');
+    const line = alberta.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    svg.innerHTML = `${grid}${years}
+      <line x1="${L}" x2="${W - R}" y1="${y(ontario)}" y2="${y(ontario)}" stroke="#FFC83D" stroke-width="2"/>
+      <defs><linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00D8BF" stop-opacity=".5"/><stop offset="1" stop-color="#00D8BF" stop-opacity="0"/></linearGradient></defs>
+      <path d="${line}L${x(alberta.length - 1)} ${y(0)}L${L} ${y(0)}Z" fill="url(#under)"/>
+      <path class="ln" d="${line}" fill="none" stroke="#00D8BF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <text class="name" x="${W - R}" y="${y(ontario) - 9}" text-anchor="end">${W < 250 ? words[lang].tiny : W < words[lang].narrow ? words[lang].short : words[lang].ontario}</text>
+      <text class="name" x="${x(8.300)}" y="${y(176)}">${W < words[lang].narrow ? words[lang].albertaShort : words[lang].alberta}</text>
+      <g id="mark" opacity="0"><line y1="${T}" y2="${H - B}" stroke="#fff" stroke-opacity=".6"/><circle r="5" fill="#00D8BF" stroke="#fff" stroke-width="2"/></g>`;
+  }
+  function show(e) {
+    const i = Math.max(0, Math.min(alberta.length - 1, Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - R) * (alberta.length - 1))));
+    const mark = document.getElementById('mark');
+    mark.setAttribute('opacity', 1);
+    mark.children[0].setAttribute('x1', x(i)); mark.children[0].setAttribute('x2', x(i));
+    mark.children[1].setAttribute('cx', x(i)); mark.children[1].setAttribute('cy', y(alberta[i]));
+    tip.innerHTML = `<b>${label(i)}</b>Alberta ${money.format(alberta[i])}<br>Ontario ${money.format(ontario)}`;
+    const w = tip.offsetWidth, left = x(i) + 14 + w > W ? x(i) - w - 14 : x(i) + 14;
+    tip.style.transform = `translate(${left}px,${T}px)`; tip.style.visibility = 'visible';
+  }
+  function hide() { tip.style.visibility = 'hidden'; document.getElementById('mark')?.setAttribute('opacity', 0); }
+  svg.addEventListener('pointermove', show);
+  svg.addEventListener('pointerdown', show);
+  svg.addEventListener('pointerleave', hide);
+
+  // language menu
+  const btn = document.getElementById('lang-btn'), menu = document.getElementById('lang-menu');
+  const choices = [...menu.querySelectorAll('button')], nodes = [...document.querySelectorAll('[data-i18n]')], tabs = document.querySelector('.tabs');
+  const english = Object.fromEntries(nodes.map(n => [n.dataset.i18n, n.textContent]));
+  english.nav = tabs.getAttribute('aria-label');
+  function setLang(to) {
+    lang = to;
+    const w = words[lang], text = lang === 'fr' ? fr : english, cad = { style: 'currency', currency: 'CAD' };
+    money = new Intl.NumberFormat(w.locale, cad);
+    dollars = new Intl.NumberFormat(w.locale, { ...cad, maximumFractionDigits: 0 });
+    month = new Intl.DateTimeFormat(w.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    document.documentElement.lang = w.locale;
+    for (const n of nodes) n.textContent = text[n.dataset.i18n];
+    tabs.setAttribute('aria-label', text.nav);
+    document.querySelector('meta[name=description]').content = w.description;
+    document.getElementById('code').href = w.code;
+    document.getElementById('lang-now').textContent = w.name;
+    btn.setAttribute('aria-label', w.button);
+    svg.setAttribute('aria-label', w.chart);
+    for (const c of choices) c.dataset.lang === lang ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current');
+    hide(); draw();
+  }
+  function toggle(open) {
+    menu.hidden = !open; btn.setAttribute('aria-expanded', open);
+    if (open) choices.find(c => c.dataset.lang === lang).focus();
+  }
+  btn.addEventListener('click', () => toggle(menu.hidden));
+  for (const c of choices) c.addEventListener('click', () => {
+    setLang(c.dataset.lang); toggle(false); btn.focus();
+    try { localStorage.setItem('lang', lang); } catch {}
+  });
+  document.querySelector('.lang').addEventListener('keydown', e => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { toggle(false); btn.focus(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); choices[(choices.indexOf(document.activeElement) + 1) % choices.length].focus(); }
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.lang')) toggle(false); });
+  document.querySelector('.lang').addEventListener('focusout', e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) toggle(false); });
+
+  let saved; try { saved = localStorage.getItem('lang'); } catch {}
+  setLang(saved === 'fr' ? 'fr' : 'en');
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+
+  // glass: the light follows the pointer
+  document.addEventListener('pointermove', e => {
+    const g = e.target.closest?.('.glass'); if (!g) return;
+    const r = g.getBoundingClientRect();
+    g.style.setProperty('--mx', e.clientX - r.left + 'px'); g.style.setProperty('--my', e.clientY - r.top + 'px');
+  }, { passive: true });
+
+  // glass: bend the view near the edges, like a real lens. Only Chrome and Edge can do this; others show plain frosted glass.
+  const chromium = navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium');
+  if (chromium && matchMedia('(min-width:761px)').matches && !matchMedia('(prefers-reduced-transparency:reduce)').matches) {
+    const NS = 'http://www.w3.org/2000/svg', holder = document.createElementNS(NS, 'svg');
+    holder.setAttribute('width', 0); holder.setAttribute('height', 0); holder.setAttribute('aria-hidden', 'true'); holder.style.position = 'absolute';
+    document.body.append(holder);
+    const make = (name, attrs, parent) => { const n = document.createElementNS(NS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
+    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+    function bend(el, id) {
+      const [edge, depth] = el.dataset.lens.split(',').map(Number), w = el.offsetWidth, h = el.offsetHeight;
+      if (!w || !h) return;
+      const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2, w / 2);
+      const cw = canvas.width = Math.ceil(w / 2), ch = canvas.height = Math.ceil(h / 2), img = ctx.createImageData(cw, ch);
+      for (let j = 0, p = 0; j < ch; j++) for (let i = 0; i < cw; i++, p += 4) {
+        const px = i * 2 + 1 - w / 2, py = j * 2 + 1 - h / 2, qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+        const corner = qx > 0 && qy > 0, len = corner ? Math.hypot(qx, qy) : Math.max(qx, qy), d = r - len;
+        const m = d < edge ? (1 - Math.max(d, 0) / edge) ** 2 : 0;
+        const nx = corner ? qx / len : qx > qy ? 1 : 0, ny = corner ? qy / len : qx > qy ? 0 : 1;
+        img.data[p] = 128 - Math.sign(px) * nx * m * 127; img.data[p + 1] = 128 - Math.sign(py) * ny * m * 127; img.data[p + 2] = 128; img.data[p + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      document.getElementById(id)?.remove();
+      const f = make('filter', { id, filterUnits: 'userSpaceOnUse', x: 0, y: 0, width: w, height: h, 'color-interpolation-filters': 'sRGB' }, holder);
+      make('feImage', { href: canvas.toDataURL(), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' }, f);
+      make('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: depth * 2, xChannelSelector: 'R', yChannelSelector: 'G' }, f);
+      el.style.setProperty('--lens', `url(#${id})`);
+    }
+    const lenses = [...document.querySelectorAll('[data-lens]')];
+    let wait;
+    const rl = new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => lenses.forEach((el, i) => bend(el, 'lens' + i)), 80); });
+    for (const el of lenses) rl.observe(el);
+  }
+}
+</script>
+</body>
+</html>
